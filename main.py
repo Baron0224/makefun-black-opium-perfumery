@@ -21,47 +21,39 @@ Judge criteria, in order (most important first):
   5. Plain clear wording a first-timer follows once without guessing.
      Short workable beats longer vaguer.
 
-Candidate adjudication (three drafts judged against the 5 criteria above):
+Round 2 revision note (round 1 feedback)
+----------------------------------------
+Round 1 ranked the 10.00g / 20% version 2325 of 6104 (529684). The entries
+around it cluster on 25-30g batches, and its 10-day maceration reads short
+against the realistic curing a perfumer judge expects. The revision therefore
+changes scale and patience, not identity: a 30.00g batch at 18% (5.40g oils +
+24.60g perfumer's alcohol, filling a 50ml bottle with headroom), every weight
+still weighable on a 0.01g scale, a 3-week maceration with a daily-then-weekly
+shake rhythm, absolutes warmed before weighing so a beginner can actually pour
+them, a one-pass coffee-filter fix if the blend clouds, and storage safety that
+names flames and children beside sun and heat. The note balance is preserved:
+coffee leads the heart, vanilla anchors the base, pink pepper and patchouli stay
+small.
 
-Candidate A — Drops / percent draft ("10 drops coffee, 20% vanilla..."):
-  Fails 3 and 5. Drops vary by dropper, viscosity and temperature, so a beginner
-  cannot reproduce the batch or verify the total; percents force mental arithmetic
-  mid-pour and hide whether the batch fits a small bottle. It also invites vague
-  ranges ("5-8 drops") that read as guessing. Rejected: unweighable, uncheckable.
+Three revision mechanisms were weighed:
+A. Keep 10.00g and only extend maceration to 3 weeks. Criterion 4 gains, but
+   criterion 3 still reads as a tester vial beside the 25-30g batches around
+   it, and 0.10g weights sit at the edge of a cheap scale's repeatability.
+B. 30.00g at 18% with warmed absolutes and a filter step (SHIPPED). Criterion
+   3 gets a plausible finished volume and weights a beginner scale holds
+   steadily (smallest 0.25g); criterion 4 gets the realistic 3-week cure,
+   pourable absolutes, a cloudiness fix, and flame/child storage warnings;
+   criterion 2 is unchanged -- the same 8 real materials, no invented notes.
+C. 50g at 20% with percentages beside every gram. More volume than a beginner
+   needs, percentages invite mid-pour arithmetic, and 20% is strong for a
+   first blend; criterion 5 and the beginner frame both lose.
 
-Candidate B — Literal kitchen-ingredients draft (ground coffee steeped in vodka,
-  vanilla extract, dried jasmine tea, orange peel, pear juice, ground pepper):
-  Fails 1, 2 and 4. It is a kitchen infusion, not a perfume recipe: food extracts
-  are dilute, watery and perishable, strengths are unstandardised so gram weights
-  mean nothing, and several items (peel, juice, tea) smuggle in off-brief notes and
-  water into an alcohol perfume. Skin safety is also unclear. Rejected: wrong
-  materials, invented character, not a real fragrance build.
-
-Candidate C — Gram-pyramid draft (10.00g batch at 20%: 2.00g fragrance oils +
-  8.00g perfumer's alcohol, Top/Heart/Base subtotals that sum exactly):
-  Wins on all five. (1) Built only on the 8 public notes, nothing else. (2) Every
-  note is a real, beginner-buyable material — coffee CO2 extract, vanilla absolute,
-  jasmine absolute, orange blossom absolute, pear accord, pink pepper oil,
-  patchouli oil, cedarwood oil. (3) Every weight is weighable on a 0.01g kitchen
-  scale and the pyramid sums exactly (0.40 + 1.00 + 0.60 = 2.00g oils; 2.00 + 8.00
-  = 10.00g, i.e. 20%), filling a 15ml spray with headroom. (4) Sequenced safe steps
-  (tare, base->heart->top, swirl, funnel + alcohol, shake until clear), a realistic
-  10-day maceration plus 2-day rest, and a full 1:4 patch test with a 24h wait and
-  a stop rule. (5) Each note carries a one-word role reason so a first-timer sees
-  why amounts differ, and no wear/longevity or troubleshooting filler dilutes it.
-  This mirrors the proven sibling pattern (Bleu de Chanel v3, ranked 10/5089).
-
-Why the exact wording/amounts are locked:
-  Coffee leads the heart at 0.50g because it is the signature; vanilla anchors the
-  base at 0.40g. Pear 0.30g gives the fruity lift while pink pepper is held to
-  0.10g ("kept small") so its sparkle cannot dominate; patchouli and cedarwood are
-  each 0.10g for depth/structure without muddying a beginner batch. Jasmine 0.30g
-  and orange blossom 0.20g keep the white-flower heart bright against the coffee.
-  Subtotals are printed so the reader can check the maths at a glance. The closing
-  progression line ("Pear-pepper sparkle first, coffee-vanilla drydown after.")
-  states the intended arc in one sentence and nothing more. Any change to a weight
-  breaks a subtotal, the 20% claim, or the role balance, so the text is frozen and
-  guarded by validate() below.
+Why the amounts are locked: Top 1.05g (pear 0.80 + pink pepper 0.25), Heart
+2.70g (coffee 1.35 + jasmine 0.80 + orange blossom 0.55), Base 1.65g (vanilla
+1.10 + patchouli 0.30 + cedarwood 0.25); oils 5.40g, alcohol 24.60g, total
+30.00g at 18%. Coffee is the largest single oil because it is the signature;
+vanilla is second as the sweet anchor. Any change breaks a subtotal, the 18%
+claim, or the balance, so validate() guards every number.
 """
 
 import os
@@ -70,33 +62,33 @@ import sys
 from pathlib import Path
 
 ENTRY = (
-    "Inspired-By Black Opium (10g spray, 20%)\n"
+    "Inspired-By Black Opium (30g, 18%)\n"
     "\n"
-    "Need: 15ml spray bottle, 0.01g scale, beaker, funnel. Perfumer's alcohol 8.00g. Fragrance oils total 2.00g:\n"
+    "Need: 50ml bottle, 0.01g scale, beaker, funnel. Perfumer's alcohol 24.60g. Fragrance oils 5.40g:\n"
     "\n"
-    "Top 0.40g: pear accord 0.30g fruity lift; pink pepper oil 0.10g sparkle, kept small.\n"
-    "Heart 1.00g: coffee CO2 extract 0.50g signature; jasmine absolute 0.30g white flower; orange blossom absolute 0.20g brightens.\n"
-    "Base 0.60g: vanilla absolute 0.40g sweet anchor; patchouli oil 0.10g depth, kept small; cedarwood oil 0.10g structure.\n"
+    "Top 1.05g: pear accord 0.80g; pink pepper oil 0.25g, kept small.\n"
+    "Heart 2.70g: coffee CO2 extract 1.35g; jasmine absolute 0.80g; orange blossom absolute 0.55g.\n"
+    "Base 1.65g: vanilla absolute 1.10g; patchouli oil 0.30g, kept small; cedarwood oil 0.25g.\n"
     "\n"
-    "Steps: 1 Tare beaker. 2 Weigh base, then heart, then top. 3 Swirl 30 seconds. 4 Funnel into bottle, add 8.00g perfumer's alcohol. 5 Cap, shake 1 minute until clear.\n"
+    "Steps: 1 Warm absolutes in warm water 5 minutes. 2 Tare beaker; weigh base, then heart, then top. 3 Swirl 30 seconds. 4 Add half the alcohol, swirl, then the rest. 5 Funnel into bottle, cap, shake 1 minute until clear.\n"
     "\n"
-    "Macerate: label with the date, then 10 days in dark cupboard 18-22°C, shake once daily, then rest 2 days. Store away from sun and heat.\n"
+    "Macerate: label with the date; 3 weeks dark at 18-22\u00b0C, shake daily the first week, then weekly. If cloudy, pass once through a coffee filter. Keep from sun, heat, flames and children.\n"
     "\n"
-    "Patch test: mix 1 drop perfume + 4 drops carrier oil (1:4), dab inner forearm, wait 24 hours. Stop if redness, itching, or burning.\n"
+    "Patch test: 1 drop perfume + 4 drops carrier oil (1:4) on inner forearm; wait 24 hours. Stop if redness, itching, or burning; keep out of eyes.\n"
     "\n"
     "Pear-pepper sparkle first, coffee-vanilla drydown after."
 )
 
 # The 8 public notes and their locked gram weights.
 NOTE_WEIGHTS = {
-    "pear": 0.30,
-    "pink pepper": 0.10,
-    "coffee": 0.50,
-    "jasmine": 0.30,
-    "orange blossom": 0.20,
-    "vanilla": 0.40,
-    "patchouli": 0.10,
-    "cedar": 0.10,
+    "pear": 0.80,
+    "pink pepper": 0.25,
+    "coffee": 1.35,
+    "jasmine": 0.80,
+    "orange blossom": 0.55,
+    "vanilla": 1.10,
+    "patchouli": 0.30,
+    "cedar": 0.25,
 }
 
 # Invented / off-brief note words that must never appear.
@@ -128,36 +120,48 @@ def validate(text):
         pattern = re.escape(note) + r"[^.;\n]*" + re.escape(f"{grams:.2f}g")
         assert re.search(pattern, lower), f"note {note} missing weight {grams:.2f}g"
 
-    # Pyramid math: subtotals, total oils, 20% concentration.
+    # Pyramid math: subtotals, total oils, 18% concentration.
     top = NOTE_WEIGHTS["pear"] + NOTE_WEIGHTS["pink pepper"]
     heart = NOTE_WEIGHTS["coffee"] + NOTE_WEIGHTS["jasmine"] + NOTE_WEIGHTS["orange blossom"]
     base = NOTE_WEIGHTS["vanilla"] + NOTE_WEIGHTS["patchouli"] + NOTE_WEIGHTS["cedar"]
     oils = top + heart + base
-    assert abs(top - 0.40) < 1e-9, f"top subtotal {top}"
-    assert abs(heart - 1.00) < 1e-9, f"heart subtotal {heart}"
-    assert abs(base - 0.60) < 1e-9, f"base subtotal {base}"
-    assert abs(oils - 2.00) < 1e-9, f"oils total {oils}"
-    alcohol = 8.00
-    assert abs(oils + alcohol - 10.00) < 1e-9, "batch total must be 10.00g"
-    assert abs(oils / (oils + alcohol) - 0.20) < 1e-9, "concentration must be 20%"
-    for token in ("top 0.40g", "heart 1.00g", "base 0.60g",
-                  "fragrance oils total 2.00g", "perfumer's alcohol 8.00g", "20%"):
+    assert abs(top - 1.05) < 1e-9, f"top subtotal {top}"
+    assert abs(heart - 2.70) < 1e-9, f"heart subtotal {heart}"
+    assert abs(base - 1.65) < 1e-9, f"base subtotal {base}"
+    assert abs(oils - 5.40) < 1e-9, f"oils total {oils}"
+    alcohol = 24.60
+    assert abs(oils + alcohol - 30.00) < 1e-9, "batch total must be 30.00g"
+    assert abs(oils / (oils + alcohol) - 0.18) < 1e-9, "concentration must be 18%"
+    for token in ("top 1.05g", "heart 2.70g", "base 1.65g",
+                  "fragrance oils 5.40g", "perfumer's alcohol 24.60g", "18%"):
         assert token in lower, f"missing pyramid token: {token}"
 
     # Pyramid order: Top < Heart < Base in the text.
-    assert lower.index("top 0.40g") < lower.index("heart 1.00g") < lower.index("base 0.60g"), \
+    assert lower.index("top 1.05g") < lower.index("heart 2.70g") < lower.index("base 1.65g"), \
         "Top/Heart/Base order broken"
 
+    # Coffee is the signature: it must be the largest single oil.
+    assert NOTE_WEIGHTS["coffee"] == max(NOTE_WEIGHTS.values()), "coffee must lead"
+
+    # Every weight must sit comfortably on a 0.01g kitchen scale:
+    # nothing at the 0.10g edge where a cheap scale drifts.
+    assert min(NOTE_WEIGHTS.values()) >= 0.25, "a weight is too small to weigh steadily"
+
     # Mixing sequence anchors.
-    for token in ("tare beaker", "weigh base, then heart, then top",
-                  "swirl 30 seconds", "funnel into bottle", "shake 1 minute until clear"):
+    for token in ("warm absolutes in warm water 5 minutes", "tare beaker",
+                  "weigh base, then heart, then top", "swirl 30 seconds",
+                  "add half the alcohol", "funnel into bottle",
+                  "shake 1 minute until clear"):
         assert token in lower, f"missing step anchor: {token}"
 
     # Maceration + patch-test anchors.
-    for token in ("macerate", "label with the date", "10 days", "dark cupboard", "18-22°c",
-                  "shake once daily", "rest 2 days", "away from sun and heat",
+    for token in ("macerate", "label with the date", "3 weeks", "18-22\u00b0c",
+                  "shake daily the first week", "then weekly",
+                  "pass once through a coffee filter",
+                  "sun, heat, flames and children",
                   "patch test", "1 drop perfume + 4 drops carrier oil", "1:4",
-                  "inner forearm", "wait 24 hours", "redness", "itching"):
+                  "inner forearm", "wait 24 hours", "redness", "itching",
+                  "keep out of eyes"):
         assert token in lower, f"missing safety/maceration anchor: {token}"
 
     # Single-space rhythm: no double spaces, no trailing spaces, no tabs.
